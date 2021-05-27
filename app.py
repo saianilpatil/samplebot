@@ -3,9 +3,11 @@ from twilio.twiml.messaging_response import MessagingResponse
 
 app = Flask(__name__)
 
+
 @app.route("/")
 def hello():
     return "Hello, World!"
+
 
 @app.route("/sms", methods=['POST'])
 def sms_reply():
@@ -15,9 +17,16 @@ def sms_reply():
 
     # Create reply
     resp = MessagingResponse()
-    resp.message("Sai said: {}".format(msg))
+    resp.message("Sai  said: {}".format(msg))
 
     return str(resp)
+
+
+@app.route("/dictionary", methods=['POST'])
+def dictionary_reply():
+    resp = MessagingResponse()
+    return str(resp)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
